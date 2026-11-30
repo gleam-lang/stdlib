@@ -97,6 +97,15 @@ pub fn replace_test() {
     == "Gleam++Erlang++Elixir"
 }
 
+// Regression test for https://github.com/gleam-lang/stdlib/issues/584
+// On the Erlang target `string.replace` used to fail to replace a `\r`
+// that is immediately followed by a `\n`, because the underlying
+// `string:replace/4` call treats its input as a Unicode charlist.
+pub fn replace_carriage_return_before_newline_test() {
+  assert string.replace("\r\n", "\r", " ") == " \n"
+  assert string.replace("\r\n", "\n", " ") == "\r "
+}
+
 pub fn append_test() {
   assert string.append("Test", " Me") == "Test Me"
 }

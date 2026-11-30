@@ -460,7 +460,23 @@ base16_decode(String) ->
     end.
 
 string_replace(String, Pattern, Replacement) ->
-    string:replace(String, Pattern, Replacement, all).
+    string_replace_binary(String, Pattern, Replacement).
+
+% `string.replace` is implemented with `binary:replace/4` rather than
+% `string:replace/4`. The latter treats its input as a Unicode charlist and
+% fails to match some control characters (e.g. a lone `\r` immediately before a
+% `\n`), and it returns an iolist instead of a binary when a match is found.
+% Operating on the raw bytes matches the JavaScript
+% `String.prototype.replaceAll` behaviour and always returns a binary.
+string_replace_binary(String, Pattern, Replacement) when is_binary(Pattern) ->
+    case Pattern of
+        <<"">> ->
+            % `binary:replace/4` raises on an empty pattern; keep the historical
+            % `string:replace/4` behaviour of returning the input unchanged.
+            String;
+        _ ->
+            binary:replace(String, Pattern, Replacement, [global])
+    end.
 
 slice(String, Index, Length) ->
     case string:slice(String, Index, Length) of
