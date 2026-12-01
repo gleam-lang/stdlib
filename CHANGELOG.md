@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.3.0 - 2026-12-01
+
+- The `string.code_unit_size` function has been added.
+- The `string.byte_size` function has been deprecated.
+- Fixed a bug where `string.drop_start` could drop the wrong number of
+  graphemes on JavaScript if the prefix to drop had a different number of code
+  units on UTF8 and UTF16.
+
 ## v1.2.0 - 2026-11-21
 
 - The performance of the `gleam/dynamic/decode` module has been improved.

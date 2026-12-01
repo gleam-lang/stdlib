@@ -221,8 +221,8 @@ pub fn slice(
 fn grapheme_slice(string: String, index: Int, length: Int) -> String
 
 @external(erlang, "binary", "part")
-@external(javascript, "../gleam_stdlib.mjs", "string_byte_slice")
-fn unsafe_byte_slice(string: String, index: Int, length: Int) -> String
+@external(javascript, "../gleam_stdlib.mjs", "string_unit_slice")
+fn unsafe_code_unit_slice(string: String, index: Int, length: Int) -> String
 
 /// Drops contents of the first `String` that occur before the second `String`.
 /// If the `from` string does not contain the `before` string, `from` is
@@ -253,8 +253,12 @@ pub fn drop_start(from string: String, up_to num_graphemes: Int) -> String {
     True -> string
     False -> {
       let prefix = grapheme_slice(string, 0, num_graphemes)
-      let prefix_size = byte_size(prefix)
-      unsafe_byte_slice(string, prefix_size, byte_size(string) - prefix_size)
+      let prefix_size = code_unit_size(prefix)
+      unsafe_code_unit_slice(
+        string,
+        prefix_size,
+        code_unit_size(string) - prefix_size,
+      )
     }
   }
 }
@@ -871,20 +875,41 @@ pub fn inspect(term: anything) -> String {
 @external(javascript, "../gleam_stdlib.mjs", "inspect")
 fn do_inspect(term: anything) -> StringTree
 
-/// Returns the number of bytes in a `String`.
+@deprecated("To get the size of a string in a constant-time way use `code_unit_size`.
+To get the UTF8 size use `bit_array.from_string` and `bit_array.byte_size`")
+@external(erlang, "erlang", "byte_size")
+@external(javascript, "../gleam_stdlib.mjs", "byte_size")
+pub fn byte_size(string: String) -> Int
+
+/// Returns the number of codepoints in a string.
 ///
-/// This function runs in constant time on Erlang and in linear time on
-/// JavaScript.
+/// This function alawys runs in constant time, so it can be useful for quickly
+/// checking the size of a string before processing it.
+///
+/// ## Target specific behaviour
+///
+/// Erlang uses UTF8 and JavaScript uses UTF16, so the same string can have a
+/// different number of codepoints on each target. For example, in UTF8 the
+/// character 字 is 3 code units, while in UTF16 it is 1 code unit.
+///
+/// All ASCII characters (U+0000 to U+007F) are 1 code unit in both UTF8 and
+/// UTF16.
+///
+/// A UTF8 code unit is 1 bytes and a UTF16 code unit is 2 bytes. The amount of
+/// memory actually used may differ as Erlang and JavaScript runtimes may chose
+/// to use a different representation in some scenarios. For example, a string
+/// may be a slice of a large string where both share the same memory, or an
+/// all-ASCII JavaScript string may internally be represented as UTF8.
 ///
 /// ## Examples
 ///
 /// ```gleam
-/// assert string.byte_size("🏳️‍⚧️🏳️‍🌈👩🏾‍❤️‍👨🏻") == 58
+/// assert string.code_unit_size("Hello!") == 6
 /// ```
 ///
 @external(erlang, "erlang", "byte_size")
-@external(javascript, "../gleam_stdlib.mjs", "byte_size")
-pub fn byte_size(string: String) -> Int
+@external(javascript, "../gleam_stdlib.mjs", "length")
+pub fn code_unit_size(string: String) -> Int
 
 /// Removes the given prefix from the start of a `String`, if present.
 ///

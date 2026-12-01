@@ -18,7 +18,6 @@ import {
   bitArraySlice,
   CustomType,
 } from "./gleam.mjs";
-import { Some, None } from "./gleam/option.mjs";
 import { pad_to_bytes as bits_pad_to_bytes } from "./gleam/bit_array.mjs";
 import {
   default as Dict,
@@ -210,7 +209,7 @@ export function length(data) {
   return data.length;
 }
 
-export function string_byte_slice(string, index, length) {
+export function string_unit_slice(string, index, length) {
   return string.slice(index, index + length);
 }
 
