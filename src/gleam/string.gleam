@@ -331,14 +331,11 @@ pub fn ends_with(string: String, suffix: String) -> Bool
 ///   == ["home", "gleam", "desktop", ""]
 /// ```
 ///
-pub fn split(x: String, on substring: String) -> List(String) {
+@external(javascript, "../gleam_stdlib.mjs", "split")
+pub fn split(string: String, on substring: String) -> List(String) {
   case substring {
-    "" -> to_graphemes(x)
-    _ ->
-      x
-      |> string_tree.from_string
-      |> string_tree.split(on: substring)
-      |> list.map(with: string_tree.to_string)
+    "" -> to_graphemes(string)
+    _ -> erl_split(string, substring, All)
   }
 }
 
@@ -365,14 +362,25 @@ pub fn split_once(
   string: String,
   on substring: String,
 ) -> Result(#(String, String), Nil) {
-  case erl_split(string, substring) {
+  case erl_split_once(string, substring) {
     [first, rest] -> Ok(#(first, rest))
     _ -> Error(Nil)
   }
 }
 
 @external(erlang, "string", "split")
-fn erl_split(a: String, b: String) -> List(String)
+fn erl_split_once(string: String, substring: String) -> List(String)
+
+type SplitDirection {
+  All
+}
+
+@external(erlang, "string", "split")
+fn erl_split(
+  string: String,
+  substring: String,
+  direction: SplitDirection,
+) -> List(String)
 
 /// Creates a new `String` by joining two `String`s together.
 ///
