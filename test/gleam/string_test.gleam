@@ -2,6 +2,7 @@ import gleam/dict
 import gleam/option.{None, Some}
 import gleam/order
 import gleam/string
+import gleam_stdlib_test.{Erlang, JavaScript, current_target}
 
 @target(erlang)
 import gleam/int
@@ -477,6 +478,14 @@ pub fn drop_start_zero_test() {
 pub fn drop_start_3499_test() {
   // https://github.com/gleam-lang/gleam/issues/3499
   assert string.drop_start("\r]", 1) == "]"
+}
+
+// https://github.com/gleam-lang/stdlib/issues/924
+pub fn drop_start_unicode_test() {
+  assert string.drop_start("广州abcdefghijklmn", 0) == "广州abcdefghijklmn"
+  assert string.drop_start("广州abcdefghijklmn", 1) == "州abcdefghijklmn"
+  assert string.drop_start("广州abcdefghijklmn", 2) == "abcdefghijklmn"
+  assert string.drop_start("广州abcdefghijklmn", 3) == "bcdefghijklmn"
 }
 
 pub fn drop_end_basic_test() {
@@ -1570,41 +1579,64 @@ pub fn inspect_js_error_test() {
   assert string.inspect(js_error()) == "//js(SomeError: Oh no!)"
 }
 
-pub fn byte_size_empty_test() {
-  let assert 0 = string.byte_size("")
+pub fn code_unit_size_empty_test() {
+  assert 0 == string.code_unit_size("")
 }
 
-pub fn byte_size_one_test() {
-  let assert 1 = string.byte_size("a")
+pub fn code_unit_size_one_test() {
+  assert 1 == string.code_unit_size("a")
 }
 
-pub fn byte_size_two_test() {
-  let assert 2 = string.byte_size("ab")
+pub fn code_unit_size_two_test() {
+  assert 2 == string.code_unit_size("ab")
 }
 
-pub fn byte_size_three_test() {
-  let assert 3 = string.byte_size("abc")
+pub fn code_unit_size_three_test() {
+  assert 3 == string.code_unit_size("abc")
 }
 
-pub fn byte_size_unicode_a_test() {
-  // Unicode graphemes. These will be multiple bytes.
-  let assert 1 = string.byte_size("a")
+pub fn code_unit_size_unicode_a_test() {
+  assert 1 == string.code_unit_size("a")
 }
 
-pub fn byte_size_unicode_umlaut_test() {
-  let assert 2 = string.byte_size("ä")
+pub fn code_unit_size_unicode_zi4_test() {
+  assert string.code_unit_size("字")
+    == case current_target {
+      Erlang -> 3
+      JavaScript -> 1
+    }
 }
 
-pub fn byte_size_unicode_emoji_test() {
-  let assert 4 = string.byte_size("👩")
+pub fn code_unit_size_unicode_umlaut_test() {
+  assert string.code_unit_size("ä")
+    == case current_target {
+      Erlang -> 2
+      JavaScript -> 1
+    }
 }
 
-pub fn byte_size_unicode_skin_tone_test() {
-  let assert 8 = string.byte_size("👩🏾")
+pub fn code_unit_size_unicode_emoji_test() {
+  assert string.code_unit_size("👩")
+    == case current_target {
+      Erlang -> 4
+      JavaScript -> 2
+    }
 }
 
-pub fn byte_size_unicode_complex_test() {
-  let assert 15 = string.byte_size("👩🏾‍🦰")
+pub fn code_unit_size_unicode_skin_tone_test() {
+  assert string.code_unit_size("👩🏾")
+    == case current_target {
+      Erlang -> 8
+      JavaScript -> 4
+    }
+}
+
+pub fn code_unit_size_unicode_complex_test() {
+  assert string.code_unit_size("👩🏾‍🦰")
+    == case current_target {
+      Erlang -> 15
+      JavaScript -> 7
+    }
 }
 
 pub fn inspect_map_test() {
