@@ -873,10 +873,14 @@ To get the UTF8 size use `bit_array.from_string` and `bit_array.byte_size`")
 @external(javascript, "../gleam_stdlib.mjs", "byte_size")
 pub fn byte_size(string: String) -> Int
 
-/// Returns the number of codepoints in a string.
+/// Returns the number of code units in a string.
 ///
 /// This function alawys runs in constant time, so it can be useful for quickly
 /// checking the size of a string before processing it.
+///
+/// ```gleam
+/// assert string.code_unit_size("Hello!") == 6
+/// ```
 ///
 /// ## Target specific behaviour
 ///
@@ -887,17 +891,24 @@ pub fn byte_size(string: String) -> Int
 /// All ASCII characters (U+0000 to U+007F) are 1 code unit in both UTF8 and
 /// UTF16.
 ///
-/// A UTF8 code unit is 1 byte and a UTF16 code unit is 2 bytes. The amount of
-/// memory actually used may differ as Erlang and JavaScript runtimes may chose
-/// to use a different representation in some scenarios. For example, a string
-/// may be a slice of a large string where both share the same memory, or an
-/// all-ASCII JavaScript string may internally be represented as UTF8.
-///
-/// ## Examples
+/// ```gleam
+/// // On Erlang
+/// assert string.code_unit_size("👩🏾") == 8
+/// ```
 ///
 /// ```gleam
-/// assert string.code_unit_size("Hello!") == 6
+/// // On JavaScript
+/// assert string.code_unit_size("👩🏾") == 4
 /// ```
+///
+/// ## String memory usage
+///
+/// A UTF8 code unit is 1 bytes and a UTF16 code unit is 2 bytes, but that
+/// doesn't mean that this function can tell you how much memory is being used
+/// by a string! The amount may differ as Erlang and JavaScript runtimes may
+/// chose to use a different representation in some scenarios. For example, a
+/// string may be a slice of a large string where both share the same memory,
+/// or an all-ASCII JavaScript string may internally be represented as UTF8.
 ///
 @external(erlang, "erlang", "byte_size")
 @external(javascript, "../gleam_stdlib.mjs", "length")
