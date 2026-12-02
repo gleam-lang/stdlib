@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.3.0 - 2026-12-01
+## v1.3.0 - 2026-12-02
 
 - The `string.code_unit_size` function has been added.
 - The `string.byte_size` function has been deprecated.
