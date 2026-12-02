@@ -911,7 +911,7 @@ pub fn byte_size(string: String) -> Int
 ///
 /// ## String memory usage
 ///
-/// A UTF8 code unit is 1 bytes and a UTF16 code unit is 2 bytes, but that
+/// A UTF8 code unit is 1 byte and a UTF16 code unit is 2 bytes, but that
 /// doesn't mean that this function can tell you how much memory is being used
 /// by a string! The amount may differ as Erlang and JavaScript runtimes may
 /// chose to use a different representation in some scenarios. For example, a
