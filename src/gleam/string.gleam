@@ -889,13 +889,13 @@ pub fn byte_size(string: String) -> Int
 /// ## Target specific behaviour
 ///
 /// Erlang uses UTF8 and JavaScript uses UTF16, so the same string can have a
-/// different number of codepoints on each target. For example, in UTF8 the
+/// different number of code units on each target. For example, in UTF8 the
 /// character 字 is 3 code units, while in UTF16 it is 1 code unit.
 ///
 /// All ASCII characters (U+0000 to U+007F) are 1 code unit in both UTF8 and
 /// UTF16.
 ///
-/// A UTF8 code unit is 1 bytes and a UTF16 code unit is 2 bytes. The amount of
+/// A UTF8 code unit is 1 byte and a UTF16 code unit is 2 bytes. The amount of
 /// memory actually used may differ as Erlang and JavaScript runtimes may chose
 /// to use a different representation in some scenarios. For example, a string
 /// may be a slice of a large string where both share the same memory, or an
