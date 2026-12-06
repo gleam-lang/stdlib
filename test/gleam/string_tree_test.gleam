@@ -50,6 +50,14 @@ pub fn string_tree_with_trees_byte_size_test() {
   assert string_tree.byte_size(data) == 13
 }
 
+pub fn replace_literal_dollar_test() {
+  assert ["one,", "two,three"]
+    |> string_tree.from_strings
+    |> string_tree.replace(each: ",", with: "$&")
+    |> string_tree.to_string
+    == "one$&two$&three"
+}
+
 pub fn reverse_roundtrip_test() {
   assert "Ĺo͂řȩm̅"
     |> string_tree.from_string
