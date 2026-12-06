@@ -567,6 +567,10 @@ pub fn pop_grapheme_single_test() {
   assert string.pop_grapheme("g") == Ok(#("g", ""))
 }
 
+pub fn pop_grapheme_emoji_sequence_test() {
+  assert string.pop_grapheme("👩‍💻!") == Ok(#("👩‍💻", "!"))
+}
+
 pub fn pop_grapheme_empty_test() {
   assert string.pop_grapheme("") == Error(Nil)
 }

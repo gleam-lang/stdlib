@@ -152,25 +152,21 @@ export function graphemes(string) {
 let segmenter = undefined;
 
 function graphemes_iterator(string) {
+  return grapheme_segments(string)?.[Symbol.iterator]();
+}
+
+function grapheme_segments(string) {
   if (globalThis.Intl && Intl.Segmenter) {
     segmenter ||= new Intl.Segmenter();
-    return segmenter.segment(string)[Symbol.iterator]();
+    return segmenter.segment(string);
   }
 }
 
 export function pop_grapheme(string) {
-  let first;
-  const iterator = graphemes_iterator(string);
-  if (iterator) {
-    first = iterator.next().value?.segment;
-  } else {
-    first = string.match(/./su)?.[0];
-  }
-  if (first) {
-    return Result$Ok([first, string.slice(first.length)]);
-  } else {
-    return Result$Error(Nil);
-  }
+  if (string === "") return Result$Error(Nil);
+  const first = grapheme_segments(string)?.containing(0).segment
+    ?? string.match(/./su)[0];
+  return Result$Ok([first, string.slice(first.length)]);
 }
 
 export function pop_codeunit(str) {

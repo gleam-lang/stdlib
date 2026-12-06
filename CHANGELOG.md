@@ -5,6 +5,8 @@
 - Fix a bug where `string.replace` would produce incorrect results on the
   JavaScript target if the replacement string contained `$&`, `$$`,
   `` $` ``, or `$'`
+- The performance of the `string.pop_grapheme` function has been improved on the
+  JavaScript target.
 
 ## v1.3.0 - 2026-12-02
 
