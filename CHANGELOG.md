@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Fix a bug where `string.replace` would produce incorrect results on the
+  JavaScript target if the replacement string contained `$&`, `$$`,
+  `` $` ``, or `$'`
+
 ## v1.3.0 - 2026-12-02
 
 - The `string.code_unit_size` function has been added.

@@ -117,7 +117,7 @@ export function int_from_base_string(string, base) {
 }
 
 export function string_replace(string, target, substitute) {
-  return string.replaceAll(target, substitute);
+  return string.replaceAll(target, () => substitute);
 }
 
 export function string_reverse(string) {

@@ -98,6 +98,13 @@ pub fn replace_test() {
     == "Gleam++Erlang++Elixir"
 }
 
+pub fn replace_literal_dollar_test() {
+  assert string.replace("abc", "b", "$&") == "a$&c"
+  assert string.replace("abc", "b", "$$") == "a$$c"
+  assert string.replace("abc", "b", "$`") == "a$`c"
+  assert string.replace("abc", "b", "$'") == "a$'c"
+}
+
 pub fn append_test() {
   assert string.append("Test", " Me") == "Test Me"
 }
