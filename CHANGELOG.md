@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.3.1 - 2026-12-07
 
 - Fix a bug where `string.replace` would produce incorrect results on the
   JavaScript target if the replacement string contained `$&`, `$$`,
