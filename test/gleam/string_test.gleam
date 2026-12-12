@@ -105,6 +105,11 @@ pub fn replace_test() {
     == "Gleam++Erlang++Elixir"
 }
 
+pub fn replace_empty_pattern_test() {
+  assert string.replace("a💜b", "", "-") == "a💜b"
+  assert string.replace("", "", "-") == ""
+}
+
 pub fn replace_literal_dollar_test() {
   assert string.replace("abc", "b", "$&") == "a$&c"
   assert string.replace("abc", "b", "$$") == "a$$c"
