@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fixed `string.split` splitting into UTF-16 code units instead of graphemes
+  for an empty separator on JavaScript.
+
 ## v1.3.1 - 2026-12-07
 
 - Fix a bug where `string.replace` would produce incorrect results on the
