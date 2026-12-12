@@ -82,6 +82,11 @@ pub fn split_empty_test() {
     == ["G", "l", "e", "a", "m", " ", "O", "n", " ", "B", "e", "a", "m"]
 }
 
+pub fn split_once_empty_separator_test() {
+  assert string.split_once("abc", "") == Error(Nil)
+  assert string.split_once("", "") == Error(Nil)
+}
+
 pub fn split_once_ok_test() {
   assert string.split_once("Gleam,Erlang,Elixir", ",")
     == Ok(#("Gleam", "Erlang,Elixir"))

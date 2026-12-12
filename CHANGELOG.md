@@ -4,6 +4,7 @@
 
 - Fixed `string.split` splitting into UTF-16 code units instead of graphemes
   for an empty separator on JavaScript.
+- Fixed `string.split_once` returning `Ok` for an empty separator on JavaScript.
 
 ## v1.3.1 - 2026-12-07
 
