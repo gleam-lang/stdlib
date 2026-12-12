@@ -32,8 +32,8 @@ import gleam/order.{type Order}
 /// This function has to traverse the list to determine the number of elements,
 /// so it runs in linear time.
 ///
-/// This function is natively implemented by the virtual machine and is highly
-/// optimised.
+/// When running on Erlang this function is implemented natively by the
+/// virtual machine and is highly optimised.
 ///
 /// ## Examples
 ///
@@ -101,8 +101,8 @@ fn count_loop(list: List(a), predicate: fn(a) -> Bool, acc: Int) -> Int {
 /// This function has to traverse the list to create the new reversed list, so
 /// it runs in linear time.
 ///
-/// This function is natively implemented by the virtual machine and is highly
-/// optimised.
+/// When running on Erlang this function is implemented natively by the
+/// virtual machine and is highly optimised.
 ///
 /// ## Examples
 ///
@@ -1583,8 +1583,7 @@ fn key_pop_loop(
 ) -> Result(#(v, List(#(k, v))), Nil) {
   case list {
     [] -> Error(Nil)
-    [#(k, v), ..rest] if k == key ->
-      Ok(#(v, reverse_and_prepend(checked, rest)))
+    [#(k, v), ..rest] if k == key -> Ok(#(v, reverse_and_prepend(checked, rest)))
     [first, ..rest] -> key_pop_loop(rest, key, [first, ..checked])
   }
 }

@@ -86,8 +86,8 @@ pub fn from_string(string: String) -> StringTree
 
 /// Turns a `StringTree` into a `String`.
 ///
-/// This function is implemented natively by the virtual machine and is highly
-/// optimised.
+/// When running on Erlang this function is implemented natively by the
+/// virtual machine and is highly optimised.
 ///
 @external(erlang, "unicode", "characters_to_binary")
 @external(javascript, "../gleam_stdlib.mjs", "identity")
