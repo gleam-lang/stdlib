@@ -145,7 +145,7 @@ export function graphemes(string) {
   if (iterator) {
     return arrayToList(Array.from(iterator).map((item) => item.segment));
   } else {
-    return arrayToList(string.match(/./gsu));
+    return arrayToList(Array.from(string));
   }
 }
 

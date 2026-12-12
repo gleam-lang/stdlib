@@ -76,6 +76,8 @@ pub fn split_comma_space_test() {
 }
 
 pub fn split_empty_test() {
+  assert string.split("", "") == []
+  assert string.split("e\u{301}👩‍💻", "") == ["e\u{301}", "👩‍💻"]
   assert string.split("Gleam On Beam", "")
     == ["G", "l", "e", "a", "m", " ", "O", "n", " ", "B", "e", "a", "m"]
 }

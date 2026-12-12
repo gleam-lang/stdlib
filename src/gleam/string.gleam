@@ -335,11 +335,10 @@ pub fn ends_with(string: String, suffix: String) -> Bool
 ///   == ["home", "gleam", "desktop", ""]
 /// ```
 ///
-@external(javascript, "../gleam_stdlib.mjs", "split")
 pub fn split(string: String, on substring: String) -> List(String) {
   case substring {
     "" -> to_graphemes(string)
-    _ -> erl_split(string, substring, All)
+    _ -> do_split(string, substring, All)
   }
 }
 
@@ -380,7 +379,8 @@ type SplitDirection {
 }
 
 @external(erlang, "string", "split")
-fn erl_split(
+@external(javascript, "../gleam_stdlib.mjs", "split")
+fn do_split(
   string: String,
   substring: String,
   direction: SplitDirection,
