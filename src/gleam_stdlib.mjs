@@ -260,6 +260,7 @@ export function ends_with(haystack, needle) {
 }
 
 export function split_once(haystack, needle) {
+  if (needle === "") return Result$Error(Nil);
   const index = haystack.indexOf(needle);
   if (index >= 0) {
     const before = haystack.slice(0, index);
