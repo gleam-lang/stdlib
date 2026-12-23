@@ -137,8 +137,7 @@ bit_array_concat(BitArrays) ->
 
 -if(?OTP_RELEASE >= 26).
 base64_encode(Bin, Padding) ->
-    PaddedBin = gleam@bit_array:pad_to_bytes(Bin),
-    base64:encode(PaddedBin, #{padding => Padding}).
+    base64:encode(Bin, #{padding => Padding}).
 -else.
 base64_encode(_Bin, _Padding) ->
     erlang:error(<<"Erlang OTP/26 or higher is required to use base64:encode">>).
@@ -449,8 +448,7 @@ contains_string(String, Substring) ->
     is_bitstring(string:find(String, Substring)).
 
 base16_encode(Bin) ->
-    PaddedBin = gleam@bit_array:pad_to_bytes(Bin),
-    binary:encode_hex(PaddedBin).
+    binary:encode_hex(Bin).
 
 base16_decode(String) ->
     try
