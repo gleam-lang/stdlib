@@ -215,7 +215,7 @@ pub fn base64_encode(input: BitArray, padding: Bool) -> String {
 
 @external(erlang, "gleam_stdlib", "base64_encode")
 @external(javascript, "../gleam_stdlib.mjs", "base64_encode")
-pub fn do_base64_encode(input: BitArray, padding: Bool) -> String
+fn do_base64_encode(input: BitArray, padding: Bool) -> String
 
 /// Decodes a base 64 encoded string into a `BitArray`.
 ///
@@ -259,13 +259,13 @@ pub fn base64_url_decode(encoded: String) -> Result(BitArray, Nil) {
 /// If the bit array does not contain a whole number of bytes then it is padded
 /// with zero bits prior to being encoded.
 ///
-pub fn base16_encode(input: BitArray, padding: Bool) -> String {
-  do_base16_encode(pad_to_bytes(input), padding)
+pub fn base16_encode(input: BitArray) -> String {
+  do_base16_encode(pad_to_bytes(input))
 }
 
 @external(erlang, "gleam_stdlib", "base16_encode")
 @external(javascript, "../gleam_stdlib.mjs", "base16_encode")
-pub fn do_base16_encode(input: BitArray) -> String
+fn do_base16_encode(input: BitArray) -> String
 
 /// Decodes a base 16 encoded string into a `BitArray`.
 ///
