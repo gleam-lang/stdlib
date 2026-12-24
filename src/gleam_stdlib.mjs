@@ -18,7 +18,6 @@ import {
   bitArraySlice,
   CustomType,
 } from "./gleam.mjs";
-import { pad_to_bytes as bits_pad_to_bytes } from "./gleam/bit_array.mjs";
 import {
   default as Dict,
   make as dict_new,
@@ -503,8 +502,6 @@ let b64TextDecoder;
 export function base64_encode(bit_array, padding) {
   b64TextDecoder ??= new TextDecoder();
 
-  bit_array = bits_pad_to_bytes(bit_array);
-
   const m = bit_array.byteSize;
   const k = m % 3;
   const n = Math.floor(m / 3) * 4 + (k && k + 1);
@@ -904,18 +901,10 @@ class Inspector {
 }
 
 export function base16_encode(bit_array) {
-  const trailingBitsCount = bit_array.bitSize % 8;
-
   let result = "";
 
   for (let i = 0; i < bit_array.byteSize; i++) {
     let byte = bit_array.byteAt(i);
-
-    if (i === bit_array.byteSize - 1 && trailingBitsCount !== 0) {
-      const unusedBitsCount = 8 - trailingBitsCount;
-      byte = (byte >> unusedBitsCount) << unusedBitsCount;
-    }
-
     result += byte.toString(16).padStart(2, "0").toUpperCase();
   }
 
