@@ -958,3 +958,22 @@ pub fn merge_relative_with_scheme_and_rooted_path_test() {
   let assert Ok(b) = uri.parse("urn:/a/./b/../c")
   assert uri.merge(a, b) == uri.parse("urn:/a/c")
 }
+
+pub fn merge_keeps_base_userinfo_test() {
+  let assert Ok(a) = uri.parse("http://user:pass@example.com:8080/weebl/bob")
+  let assert Ok(b) = uri.parse("baz")
+  assert uri.merge(a, b)
+    == uri.parse("http://user:pass@example.com:8080/weebl/baz")
+}
+
+pub fn merge_network_path_uses_relative_authority_test() {
+  let assert Ok(a) = uri.parse("http://user:pass@example.com:8080/weebl")
+  let assert Ok(b) = uri.parse("//other.com/baz")
+  assert uri.merge(a, b) == uri.parse("http://other.com/baz")
+}
+
+pub fn merge_network_path_keeps_relative_userinfo_test() {
+  let assert Ok(a) = uri.parse("http://example.com:8080/weebl")
+  let assert Ok(b) = uri.parse("//user@other.com:9090/baz")
+  assert uri.merge(a, b) == uri.parse("http://user@other.com:9090/baz")
+}
