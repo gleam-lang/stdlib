@@ -26,7 +26,7 @@ import gleam/order.{type Order}
 /// ```
 ///
 pub fn absolute_value(x: Int) -> Int {
-  case x >= 0 {
+  case x > 0 {
     True -> x
     False -> x * -1
   }

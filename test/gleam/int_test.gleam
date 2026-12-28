@@ -10,6 +10,11 @@ pub fn absolute_value_negative_test() {
   assert int.absolute_value(-123) == 123
 }
 
+pub fn absolute_value_negative_zero_test() {
+  assert <<int.to_float(int.absolute_value(int.negate(0))):64-float>>
+    == <<0.0:64-float>>
+}
+
 pub fn clamp_within_range_test() {
   assert int.clamp(40, min: 30, max: 50) == 40
 }
