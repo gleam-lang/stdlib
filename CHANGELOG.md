@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Fixed `uri.merge` dropping the userinfo from the base or relative URI, and
+  incorrectly inheriting the base URI's port when the relative URI had its
+  own authority.
+
 ## v1.3.2 - 2026-12-12
 
 - Fixed `string.split` splitting into UTF-16 code units instead of graphemes

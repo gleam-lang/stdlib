@@ -728,9 +728,9 @@ pub fn merge(base: Uri, relative: Uri) -> Result(Uri, Nil) {
           let resolved =
             Uri(
               option.or(relative.scheme, base.scheme),
-              None,
+              relative.userinfo,
               relative.host,
-              option.or(relative.port, base.port),
+              relative.port,
               normalise_path(relative.path),
               relative.query,
               relative.fragment,
@@ -759,7 +759,7 @@ pub fn merge(base: Uri, relative: Uri) -> Result(Uri, Nil) {
           let resolved =
             Uri(
               base.scheme,
-              None,
+              base.userinfo,
               base.host,
               base.port,
               new_path,
